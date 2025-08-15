@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gennai - Páginas Legales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'purple-custom': '#7c3aed',
+                        'purple-light': '#a855f7',
+                        'purple-dark': '#4c1d95'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-white">
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="glass-effect p-6">
+            <div class="container mx-auto flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <img src="/logo.png" alt="Gennai Logo" class="h-12 w-12 logo-glow">
+                    <h1 class="text-2xl font-bold text-gradient">Gennai</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="/" class="link-hover">Inicio</a>
+                    <a href="/politica-de-privacidad" class="link-hover">Privacidad</a>
+                    <a href="/terminos-del-servicio" class="link-hover">Términos</a>
+                    <a href="/eliminar-datos" class="link-hover">Eliminar Datos</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow container mx-auto px-6 py-12">
+            <div class="max-w-4xl mx-auto text-center animate-fadeInUp">
+                <img src="/logo.png" alt="Gennai" class="h-24 w-24 mx-auto mb-8 logo-glow">
+                <h1 class="text-5xl font-bold mb-6 text-gradient">Gennai</h1>
+                <p class="text-xl text-gray-300 mb-12">
+                    Plataforma de gestión y optimización de campañas publicitarias para Meta/Facebook
+                </p>
+
+                <!-- Cards Grid -->
+                <div class="grid md:grid-cols-3 gap-8 mt-12">
+                    <!-- Política de Privacidad -->
+                    <div class="content-card rounded-2xl p-8 hover-scale">
+                        <div class="text-purple-400 mb-4">
+                            <svg class="w-12 h-12 mx-auto" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">Política de Privacidad</h3>
+                        <p class="text-gray-300 mb-6">Conoce cómo protegemos y manejamos tu información personal</p>
+                        <a href="/politica-de-privacidad" class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300">
+                            Ver Política
+                        </a>
+                    </div>
+
+                    <!-- Términos del Servicio -->
+                    <div class="content-card rounded-2xl p-8 hover-scale">
+                        <div class="text-purple-400 mb-4">
+                            <svg class="w-12 h-12 mx-auto" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm0 2h12v8H4V6z" clip-rule="evenodd"/>
+                                <path d="M6 8a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zM6 10a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zM7 13a1 1 0 100 2h2a1 1 0 100-2H7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">Términos del Servicio</h3>
+                        <p class="text-gray-300 mb-6">Condiciones de uso de nuestra plataforma</p>
+                        <a href="/terminos-del-servicio" class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300">
+                            Ver Términos
+                        </a>
+                    </div>
+
+                    <!-- Eliminación de Datos -->
+                    <div class="content-card rounded-2xl p-8 hover-scale">
+                        <div class="text-purple-400 mb-4">
+                            <svg class="w-12 h-12 mx-auto" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" clip-rule="evenodd"/>
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">Eliminar Datos</h3>
+                        <p class="text-gray-300 mb-6">Solicita la eliminación de tu información personal</p>
+                        <a href="/eliminar-datos" class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300">
+                            Eliminar Datos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="glass-effect p-6 mt-12">
+            <div class="container mx-auto text-center">
+                <p class="text-gray-300">
+                    © 2025 Gennai. Todos los derechos reservados. | 
+                    <a href="mailto:sxntiagoad@gmail.com" class="link-hover">sxntiagoad@gmail.com</a>
+                </p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

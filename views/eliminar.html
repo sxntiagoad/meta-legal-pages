@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminación de Datos - Gennai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'purple-custom': '#7c3aed',
+                        'purple-light': '#a855f7',
+                        'purple-dark': '#4c1d95'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-white">
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="glass-effect p-6">
+            <div class="container mx-auto flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <img src="/logo.png" alt="Gennai Logo" class="h-12 w-12 logo-glow">
+                    <h1 class="text-2xl font-bold text-gradient">Gennai</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="/" class="link-hover">Inicio</a>
+                    <a href="/politica-de-privacidad" class="link-hover">Privacidad</a>
+                    <a href="/terminos-del-servicio" class="link-hover">Términos</a>
+                    <a href="/eliminar-datos" class="link-hover text-purple-400">Eliminar Datos</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow container mx-auto px-6 py-12">
+            <div class="max-w-4xl mx-auto">
+                <!-- Header Section -->
+                <div class="text-center mb-12 animate-fadeInUp">
+                    <div class="text-red-400 mb-6">
+                        <svg class="w-16 h-16 mx-auto" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" clip-rule="evenodd"/>
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-4xl font-bold mb-4 text-gradient">Eliminación de Datos</h1>
+                    <p class="text-xl text-gray-300">Gestiona y elimina tu información personal</p>
+                </div>
+
+                <!-- Alert Box -->
+                <div class="bg-red-900 bg-opacity-20 border border-red-600 rounded-xl p-6 mb-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="text-red-400 mt-1">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-red-300 mb-2">Acción Irreversible</h3>
+                            <p class="text-gray-300">
+                                La eliminación de datos es permanente e irreversible. Una vez procesada tu solicitud, 
+                                no podrás recuperar tu información ni historial de campañas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Card -->
+                <div class="content-card rounded-2xl p-8 space-y-8">
+                    <!-- ¿Qué datos se eliminan? -->
+                    <section>
+                        <h2 class="text-2xl font-semibold mb-4 text-purple-300 border-b border-purple-600 pb-2">
+                            🗂️ ¿Qué datos se eliminan?
+                        </h2>
+                        <div class="bg-black bg-opacity-30 rounded-lg p-6">
+                            <p class="text-gray-300 leading-relaxed mb-4">
+                                Cuando solicites la eliminación de tus datos, eliminaremos:
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="space-y-3">
+                                    <h4 class="font-semibold text-red-300">Datos de la cuenta:</h4>
+                                    <ul class="space-y-2 text-gray-300 text-sm">
+                                        <li class="flex items-start space-x-2">
+                                            <span class="text-red-400 mt-1">•</span>
+                                            <span>Información personal (nombre, email)</span>
+                                        </li>
+                                        <li class="flex items-start space-x-2">
+                                            <span class="text-red-400 mt-1">•</span>
+                                            <span>ID de Facebook/Instagram</span>
+                                        </li>
+                                        <li class="flex items-start space-x-2">
+                                            <span class="text-red-400 mt-1">•</span>
+                                            <span>Tokens de acceso</span>
+                                        </li>
+                                        <li class="flex items-start space-x-2">
+                                            <span class="text-red-400 mt-1">•</span>
+                                            <span>Configuraciones de cuenta</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="space-y-3">
+                                    <h4 class="font-semibold text-red-300">Datos de campañas:</h4>
+                                    <ul class="space-y-2 text-gray-300 text-sm">
+                                        <li class="flex items-start space-x-2">
+                                            <span class="text-red-400 mt-1">•</span>
+                                            <span>Historial de campañas</span>
+                                        </li>
+                                        <li class="flex items-start space-x-2">
+                                            <span class="text-red-400 mt-1">•</span>
+                                            <span>Métricas y estadísticas</span>
+                                        </li>
+                                        <li class="flex items-start space-x-2">
+                                            <span class="text-red-400 mt-1">•</span>
+                                            <span>Creatividades guardadas</span>
+                                        </li>
+                                        <li class="flex items-start space-x-2">
+                                            <span class="text-red-400 mt-1">•</span>
+                                            <span>Reportes generados</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Proceso de eliminación -->
+                    <section>
+                        <h2 class="text-2xl font-semibold mb-4 text-purple-300 border-b border-purple-600 pb-2">
+                            🔄 Proceso de Eliminación
+                        </h2>
+                        <div class="bg-black bg-opacity-30 rounded-lg p-6">
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <!-- Paso 1 -->
+                                <div class="text-center">
+                                    <div class="bg-purple-600 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4">
+                                        <span class="text-white font-bold">1</span>
+                                    </div>
+                                    <h4 class="font-semibold text-purple-300 mb-2">Solicitud</h4>
+                                    <p class="text-gray-300 text-sm">
+                                        Envías tu solicitud por email con la información requerida
+                                    </p>
+                                </div>
+                                <!-- Paso 2 -->
+                                <div class="text-center">
+                                    <div class="bg-purple-600 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4">
+                                        <span class="text-white font-bold">2</span>
+                                    </div>
+                                    <h4 class="font-semibold text-purple-300 mb-2">Verificación</h4>
+                                    <p class="text-gray-300 text-sm">
+                                        Verificamos tu identidad y validamos la solicitud
+                                    </p>
+                                </div>
+                                <!-- Paso 3 -->
+                                <div class="text-center">
+                                    <div class="bg-purple-600 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4">
+                                        <span class="text-white font-bold">3</span>
+                                    </div>
+                                    <h4 class="font-semibold text-purple-300 mb-2">Eliminación</h4>
+                                    <p class="text-gray-300 text-sm">
+                                        Procesamos la eliminación y te enviamos confirmación
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Métodos para solicitar eliminación -->
+                    <section>
+                        <h2 class="text-2xl font-semibold mb-4 text-purple-300 border-b border-purple-600 pb-2">
+                            📧 Cómo Solicitar la Eliminación
+                        </h2>
+                        <div class="bg-black bg-opacity-30 rounded-lg p-6">
+                            <div class="grid md:grid-cols-1 gap-6">
+                                <!-- Método por Email -->
+                                <div class="bg-purple-900 bg-opacity-30 rounded-lg p-6 border border-purple-600">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="text-purple-400 mt-1">
+                                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                            </svg>
+                                        </div>
+                                        <div class="flex-grow">
+                                            <h3 class="text-xl font-semibold text-purple-300 mb-3">Solicitud por Email</h3>
+                                            <p class="text-gray-300 mb-4">
+                                                Envía un correo electrónico a 
+                                                <a href="mailto:sxntiagoad@gmail.com" class="link-hover text-purple-400 font-semibold">
+                                                    sxntiagoad@gmail.com
+                                                </a> 
+                                                con la siguiente información:
+                                            </p>
+                                            
+                                            <div class="bg-black bg-opacity-50 rounded-lg p-4 mb-4">
+                                                <h4 class="font-semibold text-white mb-3">Información requerida:</h4>
+                                                <ul class="space-y-2 text-gray-300 text-sm">
+                                                    <li class="flex items-start space-x-2">
+                                                        <span class="text-purple-400 mt-1">•</span>
+                                                        <span><strong>Asunto:</strong> "Eliminar Datos - Gennai"</span>
+                                                    </li>
+                                                    <li class="flex items-start space-x-2">
+                                                        <span class="text-purple-400 mt-1">•</span>
+                                                        <span><strong>Nombre completo:</strong> Igual al registrado en la cuenta</span>
+                                                    </li>
+                                                    <li class="flex items-start space-x-2">
+                                                        <span class="text-purple-400 mt-1">•</span>
+                                                        <span><strong>Email de la cuenta:</strong> Dirección asociada a Gennai</span>
+                                                    </li>
+                                                    <li class="flex items-start space-x-2">
+                                                        <span class="text-purple-400 mt-1">•</span>
+                                                        <span><strong>ID de Facebook:</strong> Si lo conoces</span>
+                                                    </li>
+                                                    <li class="flex items-start space-x-2">
+                                                        <span class="text-purple-400 mt-1">•</span>
+                                                        <span><strong>Razón:</strong> Motivo de la eliminación (opcional)</span>
+                                                    </li>
+                                                </ul>
+                                            </div>
+
+                                            <div class="bg-yellow-900 bg-opacity-20 rounded-lg p-4 border border-yellow-600">
+                                                <p class="text-yellow-300 text-sm">
+                                                    <strong>Tiempo de procesamiento:</strong> Máximo 7 días hábiles desde la recepción de la solicitud completa.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Plantilla de email -->
+                    <section>
+                        <h2 class="text-2xl font-semibold mb-4 text-purple-300 border-b border-purple-600 pb-2">
+                            📝 Plantilla de Email
+                        </h2>
+                        <div class="bg-black bg-opacity-30 rounded-lg p-6">
+                            <p class="text-gray-300 mb-4">Puedes usar esta plantilla para solicitar la eliminación:</p>
+                            <div class="bg-gray-900 rounded-lg p-6 border border-gray-600 font-mono text-sm">
+                                <div class="text-gray-400 mb-4">Para: sxntiagoad@gmail.com</div>
+                                <div class="text-gray-400 mb-4">Asunto: Eliminar Datos - Gennai</div>
+                                <div class="text-gray-300">
+                                    Hola,<br><br>
+                                    
+                                    Solicito la eliminación completa de mis datos personales de Gennai.<br><br>
+                                    
+                                    <strong>Información de la cuenta:</strong><br>
+                                    - Nombre: [Tu nombre completo]<br>
+                                    - Email: [tu-email@ejemplo.com]<br>
+                                    - ID de Facebook: [Si lo conoces]<br>
+                                    - Razón: [Motivo opcional]<br><br>
+                                    
+                                    Confirmo que entiendo que esta acción es irreversible y que perderé acceso a todas mis campañas y datos históricos.<br><br>
+                                    
+                                    Saludos,<br>
+                                    [Tu nombre]
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-end">
+                                <button onclick="copyTemplate()" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-300">
+                                    📋 Copiar Plantilla
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Qué sucede después -->
+                    <section>
+                        <h2 class="text-2xl font-semibold mb-4 text-purple-300 border-b border-purple-600 pb-2">
+                            ✅ ¿Qué sucede después?
+                        </h2>
+                        <div class="bg-black bg-opacity-30 rounded-lg p-6">
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-4">
+                                    <div class="text-green-400 mt-1">
+                                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-green-300">Confirmación de recepción</h4>
+                                        <p class="text-gray-300 text-sm">Te enviaremos un email confirmando que hemos recibido tu solicitud</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="text-yellow-400 mt-1">
+                                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-yellow-300">Procesamiento</h4>
+                                        <p class="text-gray-300 text-sm">Verificaremos tu identidad y procesaremos la eliminación (máximo 7 días hábiles)</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="text-purple-400 mt-1">
+                                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-purple-300">Confirmación final</h4>
+                                        <p class="text-gray-300 text-sm">Te notificaremos cuando la eliminación haya sido completada</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Contacto -->
+                    <section>
+                        <h2 class="text-2xl font-semibold mb-4 text-purple-300 border-b border-purple-600 pb-2">
+                            📞 ¿Necesitas ayuda?
+                        </h2>
+                        <div class="bg-black bg-opacity-30 rounded-lg p-6">
+                            <p class="text-gray-300 leading-relaxed">
+                                Si tienes preguntas sobre el proceso de eliminación de datos o necesitas asistencia, 
+                                no dudes en contactarnos en: 
+                                <a href="mailto:sxntiagoad@gmail.com" class="link-hover text-purple-400 font-semibold">
+                                    sxntiagoad@gmail.com
+                                </a>
+                            </p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-8 flex flex-wrap justify-center gap-4">
+                    <a href="/" class="bg-gray-700 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg transition duration-300">
+                        ← Volver al Inicio
+                    </a>
+                    <a href="mailto:sxntiagoad@gmail.com?subject=Eliminar%20Datos%20-%20Generate%20Sales" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300">
+                        📧 Enviar Solicitud
+                    </a>
+                    <a href="/politica-de-privacidad" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300">
+                        Ver Política de Privacidad
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="glass-effect p-6 mt-12">
+            <div class="container mx-auto text-center">
+                <p class="text-gray-300">
+                    © 2025 Gennai. Todos los derechos reservados. | 
+                    <a href="mailto:sxntiagoad@gmail.com" class="link-hover">sxntiagoad@gmail.com</a>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function copyTemplate() {
+            const template = `Para: sxntiagoad@gmail.com
+Asunto: Eliminar Datos - Gennai
+
+Hola,
+
+Solicito la eliminación completa de mis datos personales de Gennai.
+
+Información de la cuenta:
+- Nombre: [Tu nombre completo]
+- Email: [tu-email@ejemplo.com]
+- ID de Facebook: [Si lo conoces]
+- Razón: [Motivo opcional]
+
+Confirmo que entiendo que esta acción es irreversible y que perderé acceso a todas mis campañas y datos históricos.
+
+Saludos,
+[Tu nombre]`;
+
+            navigator.clipboard.writeText(template).then(() => {
+                // Mostrar mensaje de confirmación
+                const button = event.target;
+                const originalText = button.innerHTML;
+                button.innerHTML = '✅ ¡Copiado!';
+                button.style.backgroundColor = '#059669';
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.style.backgroundColor = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+                alert('No se pudo copiar automáticamente. Por favor, copia el texto manualmente.');
+            });
+        }
+    </script>
+</body>
+</html>
